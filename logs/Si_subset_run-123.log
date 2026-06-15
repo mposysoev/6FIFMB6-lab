@@ -1,0 +1,163 @@
+2026-06-15 21:01:10.657 INFO: ===========VERIFYING SETTINGS===========
+2026-06-15 21:01:10.657 INFO: Stage Two is activated as start_stage_two was defined
+2026-06-15 21:01:10.657 INFO: MACE version: 0.3.16
+2026-06-15 21:01:10.682 INFO: CUDA version: 13.2, CUDA device: 0
+2026-06-15 21:01:10.714 INFO: ===========LOADING INPUT DATA===========
+2026-06-15 21:01:10.714 INFO: Using heads: ['Default']
+2026-06-15 21:01:10.714 INFO: Using the key specifications to parse data:
+2026-06-15 21:01:10.715 INFO: Default: KeySpecification(info_keys={'energy': 'dft_energy', 'stress': 'REF_stress', 'virials': 'REF_virials', 'dipole': 'dipole', 'head': 'head', 'elec_temp': 'elec_temp', 'total_charge': 'total_charge', 'polarizability': 'polarizability', 'total_spin': 'total_spin'}, arrays_keys={'forces': 'dft_force', 'charges': 'REF_charges'})
+2026-06-15 21:01:10.715 INFO: =============    Processing head Default     ===========
+2026-06-15 21:01:11.044 INFO: Training set 1/1 [energy: 893, stress: 0, virials: 0, dipole components: 0, head: 893, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 893, charges: 0]
+2026-06-15 21:01:11.048 INFO: Total Training set [energy: 893, stress: 0, virials: 0, dipole components: 0, head: 893, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 893, charges: 0]
+2026-06-15 21:01:11.048 INFO: No validation set provided, splitting training data instead.
+2026-06-15 21:01:11.048 INFO: Using random 5% of training set for validation with indices saved in: ./Si_subset_valid_indices_123.txt
+2026-06-15 21:01:11.052 INFO: Random Split Training set [energy: 849, stress: 0, virials: 0, dipole components: 0, head: 849, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 849, charges: 0]
+2026-06-15 21:01:11.052 INFO: Random Split Validation set [energy: 44, stress: 0, virials: 0, dipole components: 0, head: 44, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 44, charges: 0]
+2026-06-15 21:01:11.120 INFO: Test set 1/1 [energy: 147, stress: 0, virials: 0, dipole components: 0, head: 147, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 147, charges: 0]
+2026-06-15 21:01:11.121 INFO: Total Test set [energy: 147, stress: 0, virials: 0, dipole components: 0, head: 147, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 147, charges: 0]
+2026-06-15 21:01:11.121 INFO: Total number of configurations: train=849, valid=44, tests=[bcc_Default: 4, dia_Default: 47, decohesion_Default: 4, liq_Default: 7, st12_Default: 2, hex_diamond_Default: 5, vacancy_Default: 11, bt_Default: 38, bc8_Default: 6, hcp_Default: 5, sh_Default: 16, fcc_Default: 2],
+2026-06-15 21:01:11.123 INFO: Atomic Numbers used: [np.int64(14)]
+2026-06-15 21:01:11.123 INFO: Isolated Atomic Energies (E0s) not in training file, using command line argument
+2026-06-15 21:01:11.124 INFO: Atomic Energies used (z: eV) for head Default: {14: -158.54496821}
+2026-06-15 21:01:11.124 INFO: Processing datasets for head 'Default'
+2026-06-15 21:01:12.113 INFO: Combining 1 list datasets for head 'Default'
+2026-06-15 21:01:12.163 INFO: Head 'Default' training dataset size: 849
+2026-06-15 21:01:12.164 INFO: Computing average number of neighbors
+2026-06-15 21:01:12.557 INFO: Average number of neighbors: 51.69893331812219
+2026-06-15 21:01:12.558 INFO: During training the following quantities will be reported: energy, forces
+2026-06-15 21:01:12.558 INFO: ===========MODEL DETAILS===========
+2026-06-15 21:01:12.854 INFO: Building model
+2026-06-15 21:01:12.854 INFO: Message passing with 128 channels and max_L=1 (128x0e + 128x1o)
+2026-06-15 21:01:12.854 INFO: 2 layers, each with correlation order: 3 (body order: 4) and spherical harmonics up to: l=3
+2026-06-15 21:01:12.854 INFO: 8 radial and 5 basis functions
+2026-06-15 21:01:12.854 INFO: Radial cutoff: 6.0 A (total receptive field for each atom: 12.0 A)
+2026-06-15 21:01:12.855 INFO: Distance transform for radial basis functions: None
+2026-06-15 21:01:12.855 INFO: Hidden irreps: 128x0e + 128x1o
+2026-06-15 21:01:14.001 INFO: ===========OPTIMIZER INFORMATION===========
+2026-06-15 21:01:14.002 INFO: Using ADAM as parameter optimizer
+2026-06-15 21:01:14.002 INFO: Batch size: 10
+2026-06-15 21:01:14.002 INFO: Using Exponential Moving Average with decay: 0.99
+2026-06-15 21:01:14.002 INFO: Number of gradient updates: 8490
+2026-06-15 21:01:14.002 INFO: Learning rate: 0.01, weight decay: 5e-07
+2026-06-15 21:01:14.002 INFO: WeightedEnergyForcesLoss(energy_weight=1.000, forces_weight=100.000)
+2026-06-15 21:01:14.002 INFO: === Layer's learning rates ===
+2026-06-15 21:01:14.003 INFO: Param group 0: lr = 0.01
+2026-06-15 21:01:14.003 INFO: Param group 1: lr = 0.01
+2026-06-15 21:01:14.003 INFO: Param group 2: lr = 0.01
+2026-06-15 21:01:14.003 INFO: Param group 3: lr = 0.01
+2026-06-15 21:01:14.003 INFO: Param group 4: lr = 0.01
+2026-06-15 21:01:14.003 INFO: Stage Two (after 40 epochs) with loss function: WeightedEnergyForcesLoss(energy_weight=1000.000, forces_weight=100.000), with energy weight : 1000.0, forces weight : 100.0 and learning rate : 0.001
+2026-06-15 21:01:14.065 INFO: Loading checkpoint: ./checkpoints/Si_subset_run-123_epoch-86_swa.pt
+2026-06-15 21:01:14.095 INFO: Using gradient clipping with tolerance=10.000
+2026-06-15 21:01:14.095 INFO: 
+2026-06-15 21:01:14.095 INFO: ===========TRAINING===========
+2026-06-15 21:01:14.095 INFO: Started training, reporting errors on validation set
+2026-06-15 21:01:14.095 INFO: Loss metrics on validation set
+2026-06-15 21:01:16.906 INFO: Initial: head: Default, loss=0.02469720, MAE_E_per_atom=    4.05 meV, MAE_F=   31.64 meV / A
+2026-06-15 21:01:16.906 INFO: Changing loss based on Stage Two Weights
+2026-06-15 21:02:04.621 INFO: Epoch 86: head: Default, loss=0.02823623, MAE_E_per_atom=    4.07 meV, MAE_F=   31.67 meV / A
+2026-06-15 21:02:52.198 INFO: Epoch 87: head: Default, loss=0.02845021, MAE_E_per_atom=    4.23 meV, MAE_F=   31.70 meV / A
+2026-06-15 21:03:43.015 INFO: Epoch 88: head: Default, loss=0.02834994, MAE_E_per_atom=    4.25 meV, MAE_F=   31.59 meV / A
+2026-06-15 21:04:33.107 INFO: Epoch 89: head: Default, loss=0.02791458, MAE_E_per_atom=    4.09 meV, MAE_F=   31.48 meV / A
+2026-06-15 21:05:23.765 INFO: Epoch 90: head: Default, loss=0.02795087, MAE_E_per_atom=    3.86 meV, MAE_F=   31.53 meV / A
+2026-06-15 21:06:13.622 INFO: Epoch 91: head: Default, loss=0.02784009, MAE_E_per_atom=    3.93 meV, MAE_F=   31.43 meV / A
+2026-06-15 21:07:03.641 INFO: Epoch 92: head: Default, loss=0.02794733, MAE_E_per_atom=    4.00 meV, MAE_F=   31.44 meV / A
+2026-06-15 21:07:54.564 INFO: Epoch 93: head: Default, loss=0.02777915, MAE_E_per_atom=    3.86 meV, MAE_F=   31.42 meV / A
+2026-06-15 21:08:45.136 INFO: Epoch 94: head: Default, loss=0.02771583, MAE_E_per_atom=    3.93 meV, MAE_F=   31.36 meV / A
+2026-06-15 21:09:36.201 INFO: Epoch 95: head: Default, loss=0.02756259, MAE_E_per_atom=    3.86 meV, MAE_F=   31.34 meV / A
+2026-06-15 21:10:26.524 INFO: Epoch 96: head: Default, loss=0.02759622, MAE_E_per_atom=    3.95 meV, MAE_F=   31.37 meV / A
+2026-06-15 21:11:17.594 INFO: Epoch 97: head: Default, loss=0.02738791, MAE_E_per_atom=    3.88 meV, MAE_F=   31.26 meV / A
+2026-06-15 21:12:08.106 INFO: Epoch 98: head: Default, loss=0.02742472, MAE_E_per_atom=    3.82 meV, MAE_F=   31.25 meV / A
+2026-06-15 21:12:58.344 INFO: Epoch 99: head: Default, loss=0.02742723, MAE_E_per_atom=    3.84 meV, MAE_F=   31.17 meV / A
+2026-06-15 21:12:58.345 INFO: Training complete
+2026-06-15 21:12:58.345 INFO: 
+2026-06-15 21:12:58.345 INFO: ===========RESULTS===========
+2026-06-15 21:12:58.553 INFO: Loading checkpoint: ./checkpoints/Si_subset_run-123_epoch-36.pt
+2026-06-15 21:12:58.583 INFO: Loaded Stage one model from epoch 36 for evaluation
+2026-06-15 21:12:58.583 INFO: Saving model to checkpoints/Si_subset_run-123.model
+2026-06-15 21:12:58.721 INFO: Compiling model, saving metadata to SAVED_MODELS/Si_subset_compiled.model
+2026-06-15 21:12:59.252 INFO: Computing metrics for training, validation, and test sets
+2026-06-15 21:12:59.253 INFO: Skipping evaluation for heads: ['pt_head']
+2026-06-15 21:12:59.253 INFO: Evaluating train_Default ...
+2026-06-15 21:13:16.805 INFO: Evaluating valid_Default ...
+2026-06-15 21:13:17.766 INFO: Error-table on TRAIN and VALID:
++---------------+--------------------+-----------------+------------------+
+|  config_type  | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++---------------+--------------------+-----------------+------------------+
+| train_Default |          28.8      |         30.9    |         5.46     |
+| valid_Default |          28.0      |         33.2    |         6.72     |
++---------------+--------------------+-----------------+------------------+
+2026-06-15 21:13:17.766 INFO: Evaluating bc8_Default ...
+2026-06-15 21:13:17.842 INFO: Evaluating bcc_Default ...
+2026-06-15 21:13:17.871 INFO: Evaluating bt_Default ...
+2026-06-15 21:13:19.187 INFO: Evaluating decohesion_Default ...
+2026-06-15 21:13:19.316 INFO: Evaluating dia_Default ...
+2026-06-15 21:13:20.374 INFO: Evaluating fcc_Default ...
+2026-06-15 21:13:20.409 INFO: Evaluating hcp_Default ...
+2026-06-15 21:13:20.445 INFO: Evaluating hex_diamond_Default ...
+2026-06-15 21:13:20.487 INFO: Evaluating liq_Default ...
+2026-06-15 21:13:20.968 INFO: Evaluating sh_Default ...
+2026-06-15 21:13:21.291 INFO: Evaluating st12_Default ...
+2026-06-15 21:13:21.339 INFO: Evaluating vacancy_Default ...
+2026-06-15 21:13:21.928 INFO: Error-table on TEST:
++---------------------+--------------------+-----------------+------------------+
+|     config_type     | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++---------------------+--------------------+-----------------+------------------+
+|     bc8_Default     |          17.3      |         44.0    |         2.78     |
+|     bcc_Default     |          22.4      |         10.1    |        15.31     |
+|      bt_Default     |          15.0      |         11.2    |         6.60     |
+|  decohesion_Default |          45.8      |         23.5    |         1.71     |
+|     dia_Default     |          26.8      |          6.0    |         2.25     |
+|     fcc_Default     |          51.5      |         18.4    |         6.45     |
+|     hcp_Default     |          10.5      |         12.0    |        14.04     |
+| hex_diamond_Default |          35.3      |         26.7    |         4.05     |
+|     liq_Default     |          31.7      |         85.3    |        11.67     |
+|      sh_Default     |          22.2      |         10.9    |         7.84     |
+|     st12_Default    |          49.2      |         31.1    |         2.37     |
+|   vacancy_Default   |          41.5      |         29.2    |         4.61     |
++---------------------+--------------------+-----------------+------------------+
+2026-06-15 21:13:46.317 INFO: Loading checkpoint: ./checkpoints/Si_subset_run-123_epoch-97_swa.pt
+2026-06-15 21:13:46.348 INFO: Loaded Stage two model from epoch 97 for evaluation
+2026-06-15 21:13:46.348 INFO: Saving model to checkpoints/Si_subset_run-123_stagetwo.model
+2026-06-15 21:13:46.519 INFO: Compiling model, saving metadata SAVED_MODELS/Si_subset_stagetwo_compiled.model
+2026-06-15 21:13:47.029 INFO: Computing metrics for training, validation, and test sets
+2026-06-15 21:13:47.029 INFO: Skipping evaluation for heads: ['pt_head']
+2026-06-15 21:13:47.029 INFO: Evaluating train_Default ...
+2026-06-15 21:14:03.996 INFO: Evaluating valid_Default ...
+2026-06-15 21:14:04.933 INFO: Error-table on TRAIN and VALID:
++---------------+--------------------+-----------------+------------------+
+|  config_type  | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++---------------+--------------------+-----------------+------------------+
+| train_Default |           3.3      |         27.5    |         4.81     |
+| valid_Default |           3.9      |         31.3    |         6.33     |
++---------------+--------------------+-----------------+------------------+
+2026-06-15 21:14:04.933 INFO: Evaluating bc8_Default ...
+2026-06-15 21:14:05.007 INFO: Evaluating bcc_Default ...
+2026-06-15 21:14:05.036 INFO: Evaluating bt_Default ...
+2026-06-15 21:14:06.334 INFO: Evaluating decohesion_Default ...
+2026-06-15 21:14:06.462 INFO: Evaluating dia_Default ...
+2026-06-15 21:14:07.516 INFO: Evaluating fcc_Default ...
+2026-06-15 21:14:07.546 INFO: Evaluating hcp_Default ...
+2026-06-15 21:14:07.579 INFO: Evaluating hex_diamond_Default ...
+2026-06-15 21:14:07.616 INFO: Evaluating liq_Default ...
+2026-06-15 21:14:08.042 INFO: Evaluating sh_Default ...
+2026-06-15 21:14:08.358 INFO: Evaluating st12_Default ...
+2026-06-15 21:14:08.404 INFO: Evaluating vacancy_Default ...
+2026-06-15 21:14:09.002 INFO: Error-table on TEST:
++---------------------+--------------------+-----------------+------------------+
+|     config_type     | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++---------------------+--------------------+-----------------+------------------+
+|     bc8_Default     |           1.1      |         32.5    |         2.05     |
+|     bcc_Default     |           2.4      |          7.3    |        11.10     |
+|      bt_Default     |           3.3      |         11.4    |         6.70     |
+|  decohesion_Default |           3.0      |         22.9    |         1.67     |
+|     dia_Default     |           3.3      |          5.6    |         2.10     |
+|     fcc_Default     |           4.7      |         26.3    |         9.19     |
+|     hcp_Default     |           2.8      |         16.0    |        18.63     |
+| hex_diamond_Default |           3.2      |         14.2    |         2.16     |
+|     liq_Default     |           7.9      |         89.2    |        12.20     |
+|      sh_Default     |           6.0      |          8.6    |         6.18     |
+|     st12_Default    |           2.6      |         24.7    |         1.89     |
+|   vacancy_Default   |           1.0      |         27.8    |         4.39     |
++---------------------+--------------------+-----------------+------------------+
+2026-06-15 21:14:32.415 INFO: Done

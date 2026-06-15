@@ -1,0 +1,243 @@
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+2026-06-15 20:31:59.052 INFO: ===========VERIFYING SETTINGS===========
+2026-06-15 20:31:59.052 INFO: Stage Two is activated as start_stage_two was defined
+2026-06-15 20:31:59.052 INFO: MACE version: 0.3.16
+2026-06-15 20:31:59.078 INFO: CUDA version: 13.2, CUDA device: 0
+2026-06-15 20:31:59.110 INFO: ===========LOADING INPUT DATA===========
+2026-06-15 20:31:59.110 INFO: Using heads: ['Default']
+2026-06-15 20:31:59.111 INFO: Using the key specifications to parse data:
+2026-06-15 20:31:59.111 INFO: Default: KeySpecification(info_keys={'energy': 'dft_energy', 'stress': 'REF_stress', 'virials': 'REF_virials', 'dipole': 'dipole', 'head': 'head', 'elec_temp': 'elec_temp', 'total_charge': 'total_charge', 'polarizability': 'polarizability', 'total_spin': 'total_spin'}, arrays_keys={'forces': 'dft_force', 'charges': 'REF_charges'})
+2026-06-15 20:31:59.111 INFO: =============    Processing head Default     ===========
+2026-06-15 20:31:59.652 INFO: Training set 1/1 [energy: 1330, stress: 0, virials: 0, dipole components: 0, head: 1330, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 1330, charges: 0]
+2026-06-15 20:31:59.657 INFO: Total Training set [energy: 1330, stress: 0, virials: 0, dipole components: 0, head: 1330, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 1330, charges: 0]
+2026-06-15 20:31:59.657 INFO: No validation set provided, splitting training data instead.
+2026-06-15 20:31:59.658 INFO: Using random 5% of training set for validation with indices saved in: ./Si_alldata_valid_indices_123.txt
+2026-06-15 20:31:59.663 INFO: Random Split Training set [energy: 1264, stress: 0, virials: 0, dipole components: 0, head: 1264, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 1264, charges: 0]
+2026-06-15 20:31:59.663 INFO: Random Split Validation set [energy: 66, stress: 0, virials: 0, dipole components: 0, head: 66, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 66, charges: 0]
+2026-06-15 20:31:59.731 INFO: Test set 1/1 [energy: 147, stress: 0, virials: 0, dipole components: 0, head: 147, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 147, charges: 0]
+2026-06-15 20:31:59.732 INFO: Total Test set [energy: 147, stress: 0, virials: 0, dipole components: 0, head: 147, elec_temp: 0, total_charge: 0, polarizability: 0, total_spin: 0, forces: 147, charges: 0]
+2026-06-15 20:31:59.732 INFO: Total number of configurations: train=1264, valid=66, tests=[bcc_Default: 4, dia_Default: 47, decohesion_Default: 4, liq_Default: 7, st12_Default: 2, hex_diamond_Default: 5, vacancy_Default: 11, bt_Default: 38, bc8_Default: 6, hcp_Default: 5, sh_Default: 16, fcc_Default: 2],
+2026-06-15 20:31:59.736 INFO: Atomic Numbers used: [np.int64(14)]
+2026-06-15 20:31:59.736 INFO: Isolated Atomic Energies (E0s) not in training file, using command line argument
+2026-06-15 20:31:59.736 INFO: Atomic Energies used (z: eV) for head Default: {14: -158.54496821}
+2026-06-15 20:31:59.736 INFO: Processing datasets for head 'Default'
+2026-06-15 20:32:01.372 INFO: Combining 1 list datasets for head 'Default'
+2026-06-15 20:32:01.469 INFO: Head 'Default' training dataset size: 1264
+2026-06-15 20:32:01.469 INFO: Computing average number of neighbors
+2026-06-15 20:32:02.046 INFO: Average number of neighbors: 53.6958838417477
+2026-06-15 20:32:02.046 INFO: During training the following quantities will be reported: energy, forces
+2026-06-15 20:32:02.046 INFO: ===========MODEL DETAILS===========
+2026-06-15 20:32:02.512 INFO: Building model
+2026-06-15 20:32:02.512 INFO: Message passing with 128 channels and max_L=1 (128x0e + 128x1o)
+2026-06-15 20:32:02.512 INFO: 2 layers, each with correlation order: 3 (body order: 4) and spherical harmonics up to: l=3
+2026-06-15 20:32:02.512 INFO: 8 radial and 5 basis functions
+2026-06-15 20:32:02.513 INFO: Radial cutoff: 6.0 A (total receptive field for each atom: 12.0 A)
+2026-06-15 20:32:02.513 INFO: Distance transform for radial basis functions: None
+2026-06-15 20:32:02.513 INFO: Hidden irreps: 128x0e + 128x1o
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+2026-06-15 20:32:03.676 INFO: ===========OPTIMIZER INFORMATION===========
+2026-06-15 20:32:03.676 INFO: Using ADAM as parameter optimizer
+2026-06-15 20:32:03.676 INFO: Batch size: 10
+2026-06-15 20:32:03.676 INFO: Using Exponential Moving Average with decay: 0.99
+2026-06-15 20:32:03.676 INFO: Number of gradient updates: 12640
+2026-06-15 20:32:03.676 INFO: Learning rate: 0.01, weight decay: 5e-07
+2026-06-15 20:32:03.676 INFO: WeightedEnergyForcesLoss(energy_weight=1.000, forces_weight=100.000)
+2026-06-15 20:32:03.677 INFO: === Layer's learning rates ===
+2026-06-15 20:32:03.677 INFO: Param group 0: lr = 0.01
+2026-06-15 20:32:03.677 INFO: Param group 1: lr = 0.01
+2026-06-15 20:32:03.677 INFO: Param group 2: lr = 0.01
+2026-06-15 20:32:03.677 INFO: Param group 3: lr = 0.01
+2026-06-15 20:32:03.677 INFO: Param group 4: lr = 0.01
+2026-06-15 20:32:03.677 INFO: Stage Two (after 40 epochs) with loss function: WeightedEnergyForcesLoss(energy_weight=1000.000, forces_weight=100.000), with energy weight : 1000.0, forces weight : 100.0 and learning rate : 0.001
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_serialization.py:89: DeprecationWarning: `torch.jit.save` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-06-15 20:32:03.739 INFO: Loading checkpoint: ./checkpoints/Si_alldata_run-123_epoch-88_swa.pt
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/mace/tools/checkpoint.py:187: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=checkpoint_info.path, map_location=device),
+2026-06-15 20:32:03.770 INFO: Using gradient clipping with tolerance=10.000
+2026-06-15 20:32:03.770 INFO: 
+2026-06-15 20:32:03.770 INFO: ===========TRAINING===========
+2026-06-15 20:32:03.770 INFO: Started training, reporting errors on validation set
+2026-06-15 20:32:03.770 INFO: Loss metrics on validation set
+2026-06-15 20:32:06.770 INFO: Initial: head: Default, loss=0.01021015, MAE_E_per_atom=    2.50 meV, MAE_F=   14.95 meV / A
+2026-06-15 20:32:06.770 INFO: Changing loss based on Stage Two Weights
+2026-06-15 20:33:32.213 INFO: Epoch 88: head: Default, loss=0.01273477, MAE_E_per_atom=    2.89 meV, MAE_F=   15.02 meV / A
+2026-06-15 20:35:00.477 INFO: Epoch 89: head: Default, loss=0.01261560, MAE_E_per_atom=    2.69 meV, MAE_F=   14.89 meV / A
+2026-06-15 20:36:28.142 INFO: Epoch 90: head: Default, loss=0.01241188, MAE_E_per_atom=    2.51 meV, MAE_F=   14.81 meV / A
+2026-06-15 20:37:57.181 INFO: Epoch 91: head: Default, loss=0.01251792, MAE_E_per_atom=    2.57 meV, MAE_F=   14.86 meV / A
+2026-06-15 20:39:25.151 INFO: Epoch 92: head: Default, loss=0.01221592, MAE_E_per_atom=    2.42 meV, MAE_F=   14.85 meV / A
+2026-06-15 20:40:52.710 INFO: Epoch 93: head: Default, loss=0.01234448, MAE_E_per_atom=    2.61 meV, MAE_F=   14.86 meV / A
+2026-06-15 20:42:21.485 INFO: Epoch 94: head: Default, loss=0.01230959, MAE_E_per_atom=    2.43 meV, MAE_F=   14.78 meV / A
+2026-06-15 20:43:49.616 INFO: Epoch 95: head: Default, loss=0.01222387, MAE_E_per_atom=    2.47 meV, MAE_F=   14.81 meV / A
+2026-06-15 20:45:18.650 INFO: Epoch 96: head: Default, loss=0.01236176, MAE_E_per_atom=    2.75 meV, MAE_F=   14.75 meV / A
+2026-06-15 20:46:46.716 INFO: Epoch 97: head: Default, loss=0.01220516, MAE_E_per_atom=    2.75 meV, MAE_F=   14.80 meV / A
+2026-06-15 20:48:13.529 INFO: Epoch 98: head: Default, loss=0.01229144, MAE_E_per_atom=    2.47 meV, MAE_F=   14.76 meV / A
+2026-06-15 20:49:40.473 INFO: Epoch 99: head: Default, loss=0.01223475, MAE_E_per_atom=    2.44 meV, MAE_F=   14.74 meV / A
+2026-06-15 20:49:40.474 INFO: Training complete
+2026-06-15 20:49:40.474 INFO: 
+2026-06-15 20:49:40.474 INFO: ===========RESULTS===========
+2026-06-15 20:49:40.662 INFO: Loading checkpoint: ./checkpoints/Si_alldata_run-123_epoch-39.pt
+2026-06-15 20:49:40.692 INFO: Loaded Stage one model from epoch 39 for evaluation
+2026-06-15 20:49:40.692 INFO: Saving model to checkpoints/Si_alldata_run-123.model
+2026-06-15 20:49:40.832 INFO: Compiling model, saving metadata to SAVED_MODELS/Si_alldata_compiled.model
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_trace.py:1145: DeprecationWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+2026-06-15 20:49:41.429 INFO: Computing metrics for training, validation, and test sets
+2026-06-15 20:49:41.430 INFO: Skipping evaluation for heads: ['pt_head']
+2026-06-15 20:49:41.430 INFO: Evaluating train_Default ...
+2026-06-15 20:50:11.609 INFO: Evaluating valid_Default ...
+2026-06-15 20:50:13.187 INFO: Error-table on TRAIN and VALID:
++---------------+--------------------+-----------------+------------------+
+|  config_type  | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++---------------+--------------------+-----------------+------------------+
+| train_Default |          13.7      |         19.9    |         4.68     |
+| valid_Default |          14.0      |         15.4    |         3.70     |
++---------------+--------------------+-----------------+------------------+
+2026-06-15 20:50:13.187 INFO: Evaluating bc8_Default ...
+2026-06-15 20:50:13.253 INFO: Evaluating bcc_Default ...
+2026-06-15 20:50:13.282 INFO: Evaluating bt_Default ...
+2026-06-15 20:50:14.606 INFO: Evaluating decohesion_Default ...
+2026-06-15 20:50:14.727 INFO: Evaluating dia_Default ...
+2026-06-15 20:50:15.811 INFO: Evaluating fcc_Default ...
+2026-06-15 20:50:15.843 INFO: Evaluating hcp_Default ...
+2026-06-15 20:50:15.875 INFO: Evaluating hex_diamond_Default ...
+2026-06-15 20:50:15.909 INFO: Evaluating liq_Default ...
+2026-06-15 20:50:16.382 INFO: Evaluating sh_Default ...
+2026-06-15 20:50:16.705 INFO: Evaluating st12_Default ...
+2026-06-15 20:50:16.746 INFO: Evaluating vacancy_Default ...
+2026-06-15 20:50:17.344 INFO: Error-table on TEST:
++---------------------+--------------------+-----------------+------------------+
+|     config_type     | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++---------------------+--------------------+-----------------+------------------+
+|     bc8_Default     |           6.8      |         46.9    |         2.96     |
+|     bcc_Default     |          30.2      |          8.1    |        12.25     |
+|      bt_Default     |           7.2      |          7.9    |         4.68     |
+|  decohesion_Default |          22.8      |         23.0    |         1.67     |
+|     dia_Default     |          11.5      |          4.6    |         1.71     |
+|     fcc_Default     |          50.2      |         15.7    |         5.50     |
+|     hcp_Default     |          11.7      |         10.9    |        12.73     |
+| hex_diamond_Default |          15.1      |         17.8    |         2.70     |
+|     liq_Default     |          26.7      |         85.8    |        11.73     |
+|      sh_Default     |          14.4      |          9.2    |         6.64     |
+|     st12_Default    |          28.8      |         25.8    |         1.97     |
+|   vacancy_Default   |          19.3      |         27.5    |         4.34     |
++---------------------+--------------------+-----------------+------------------+
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/mace/cli/visualise_train.py:281: MatplotlibDeprecationWarning: Passing label as a length 2 sequence when plotting a single dataset is deprecated in Matplotlib 3.9 and will error in 3.11.  To keep the current behavior, cast the sequence to string before passing.
+  main_ax.plot(
+2026-06-15 20:50:56.082 INFO: Loading checkpoint: ./checkpoints/Si_alldata_run-123_epoch-97_swa.pt
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/mace/tools/checkpoint.py:187: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=checkpoint_info.path, map_location=device),
+2026-06-15 20:50:56.114 INFO: Loaded Stage two model from epoch 97 for evaluation
+2026-06-15 20:50:56.114 INFO: Saving model to checkpoints/Si_alldata_run-123_stagetwo.model
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_serialization.py:89: DeprecationWarning: `torch.jit.save` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+2026-06-15 20:50:56.285 INFO: Compiling model, saving metadata SAVED_MODELS/Si_alldata_stagetwo_compiled.model
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/torch/jit/_trace.py:1145: DeprecationWarning: `torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/linuxbrew/.linuxbrew/opt/python@3.13/lib/python3.13/ast.py:422: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+2026-06-15 20:50:56.798 INFO: Computing metrics for training, validation, and test sets
+2026-06-15 20:50:56.799 INFO: Skipping evaluation for heads: ['pt_head']
+2026-06-15 20:50:56.799 INFO: Evaluating train_Default ...
+2026-06-15 20:51:26.885 INFO: Evaluating valid_Default ...
+2026-06-15 20:51:28.440 INFO: Error-table on TRAIN and VALID:
++---------------+--------------------+-----------------+------------------+
+|  config_type  | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++---------------+--------------------+-----------------+------------------+
+| train_Default |           2.7      |         18.6    |         4.39     |
+| valid_Default |           2.8      |         14.8    |         3.55     |
++---------------+--------------------+-----------------+------------------+
+2026-06-15 20:51:28.440 INFO: Evaluating bc8_Default ...
+2026-06-15 20:51:28.500 INFO: Evaluating bcc_Default ...
+2026-06-15 20:51:28.527 INFO: Evaluating bt_Default ...
+2026-06-15 20:51:29.836 INFO: Evaluating decohesion_Default ...
+2026-06-15 20:51:29.949 INFO: Evaluating dia_Default ...
+2026-06-15 20:51:31.044 INFO: Evaluating fcc_Default ...
+2026-06-15 20:51:31.073 INFO: Evaluating hcp_Default ...
+2026-06-15 20:51:31.105 INFO: Evaluating hex_diamond_Default ...
+2026-06-15 20:51:31.139 INFO: Evaluating liq_Default ...
+2026-06-15 20:51:31.589 INFO: Evaluating sh_Default ...
+2026-06-15 20:51:31.862 INFO: Evaluating st12_Default ...
+2026-06-15 20:51:31.899 INFO: Evaluating vacancy_Default ...
+2026-06-15 20:51:32.479 INFO: Error-table on TEST:
++---------------------+--------------------+-----------------+------------------+
+|     config_type     | MAE E / meV / atom | MAE F / meV / A | relative F MAE % |
++---------------------+--------------------+-----------------+------------------+
+|     bc8_Default     |           1.6      |         47.2    |         2.99     |
+|     bcc_Default     |           2.6      |          6.3    |         9.60     |
+|      bt_Default     |           3.9      |          7.2    |         4.23     |
+|  decohesion_Default |           2.1      |         22.2    |         1.62     |
+|     dia_Default     |           2.7      |          3.9    |         1.48     |
+|     fcc_Default     |           5.1      |         26.0    |         9.08     |
+|     hcp_Default     |           3.6      |         21.0    |        24.45     |
+| hex_diamond_Default |           2.8      |         14.2    |         2.16     |
+|     liq_Default     |           5.9      |         91.0    |        12.45     |
+|      sh_Default     |           5.6      |          8.3    |         5.98     |
+|     st12_Default    |           3.9      |         29.3    |         2.24     |
+|   vacancy_Default   |           1.2      |         26.7    |         4.21     |
++---------------------+--------------------+-----------------+------------------+
+/home/linuxbrew/.linuxbrew/lib/python3.13/site-packages/mace/cli/visualise_train.py:281: MatplotlibDeprecationWarning: Passing label as a length 2 sequence when plotting a single dataset is deprecated in Matplotlib 3.9 and will error in 3.11.  To keep the current behavior, cast the sequence to string before passing.
+  main_ax.plot(
+2026-06-15 20:52:10.351 INFO: Done
